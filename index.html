@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Raj Kumar Singh — curious mind, creative soul, future software engineer. Explore the journey.">
+  <title>Raaz — The Hill Trail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-grain" aria-hidden="true"></div>
+  <div class="scroll-track" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Raaz home"><span class="brand-mark">R</span><span>RAAZ<span class="brand-dot">.</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Start</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#work" class="nav-link">Builds</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="top-actions">
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Toggle ambient sound"><span class="sound-bars"><i></i><i></i><i></i></span><span class="sound-label">SOUND OFF</span></button>
+      <a class="top-cta" href="#trail-map">Explore trail <span>↗</span></a>
+    </div>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero section-screen" id="home">
+      <div class="hero-sky"></div>
+      <div class="hero-mountain hero-mountain-back"></div>
+      <div class="hero-mountain hero-mountain-front"></div>
+      <div class="hero-content wrap">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="status-dot"></span> A PERSONAL JOURNEY / DEHRADUN, INDIA</div>
+          <p class="time-greeting" id="greeting">A new day, a new trail.</p>
+          <h1>Curious mind.<br><em>Creative soul.</em><br>Future engineer.</h1>
+          <p class="hero-intro">I'm <strong>Raj Kumar Singh</strong> — known as Raaz. A BCA student learning by building, exploring technology and finding my own path, one step at a time.</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#work">Explore my work <span>↘</span></a>
+            <a class="text-link" href="#about">Get to know me <span>↓</span></a>
+          </div>
+          <div class="hero-meta"><span><b id="clock">--:--:--</b><small>LOCAL TIME · IST</small></span><span class="meta-divider"></span><span><b id="date">Loading date</b><small>YOUR CURRENT CHAPTER</small></span></div>
+        </div>
+        <div class="hero-photo-wrap reveal">
+          <div class="photo-coordinate">30° N / 78° E <span>UTTARAKHAND</span></div>
+          <div class="hero-photo-frame"><img src="assets/raaz-dp.jpg" alt="Raaz looking towards the green hills of Uttarakhand"></div>
+          <div class="photo-caption"><span class="caption-line"></span><span>THE VIEW FROM HERE</span><b>01 / 05</b></div>
+          <div class="photo-stamp">RAAZ<br><small>ON THE MOVE</small></div>
+        </div>
+      </div>
+      <div class="hero-bottom wrap"><span>SCROLL TO BEGIN THE CLIMB</span><div class="scroll-cue"><i></i></div><span>EST. 2026</span></div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="wrap intro-strip-inner"><span class="strip-index">THE IDEA</span><p>Not a perfect path. Just <em>progress</em>, curiosity, and the courage to keep climbing.</p><span class="strip-mark">✳</span></div>
+    </section>
+
+    <section class="about section-pad" id="about">
+      <div class="wrap">
+        <div class="section-heading reveal"><div><span class="section-kicker">01 / THE TREKKER</span><h2>Every trail starts<br>with a <em>first step.</em></h2></div><p class="section-aside">A little about the person behind the projects, the playlists and the late-night curiosity.</p></div>
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <span class="micro-label">HELLO, I'M RAAZ</span>
+            <p class="story-lead">I'm a student, a maker-in-progress and someone who'd rather understand how something works than just use it.</p>
+            <p>Currently pursuing <strong>Bachelor of Computer Applications (BCA), Semester 1</strong> under HNBGU in Dehradun. I'm building my foundations in programming and computer science while exploring web development, software engineering, cybersecurity and AI.</p>
+            <p>I learn best by making things, breaking things (the code, hopefully) and trying again. This portfolio is a snapshot of that journey — not the finish line.</p>
+            <div class="about-quote">“Build while learning. Keep moving.”<span>— A note to my future self</span></div>
+          </div>
+          <div class="about-facts reveal">
+            <div class="fact-card"><span class="fact-number">01</span><div><small>NOW STUDYING</small><strong>BCA · Semester 1</strong><p>HNBGU · Uttarakhand</p></div></div>
+            <div class="fact-card"><span class="fact-number">02</span><div><small>EDUCATION</small><strong>PCMB · Class XII</strong><p>SSUMV / Bihar Board</p></div></div>
+            <div class="fact-card"><span class="fact-number">03</span><div><small>BASED IN</small><strong>Dehradun</strong><p>Uttarakhand, India</p></div></div>
+            <div class="fact-card"><span class="fact-number">04</span><div><small>LONG-TERM DIRECTION</small><strong>Software Engineering</strong><p>Development · Security · AI</p></div></div>
+          </div>
+        </div>
+
+        <div class="education-block reveal">
+          <div class="subhead"><span class="micro-label">THE WAYPOINTS</span><h3>Education <em>trail</em></h3></div>
+          <div class="edu-timeline">
+            <article class="edu-item current"><span class="edu-year">CURRENT</span><div class="edu-pin"></div><div><h4>Bachelor of Computer Applications</h4><p>Doon PG College of Agriculture Science & Technology · HNBGU</p><small>Semester 1 · Programming, computer fundamentals, internet technologies and mathematics</small></div></article>
+            <article class="edu-item"><span class="edu-year">CLASS XII</span><div class="edu-pin"></div><div><h4>Senior Secondary · PCMB</h4><p>SSUMV · Bihar Board</p><small>Physics, Chemistry, Mathematics and Biology</small></div></article>
+            <article class="edu-item"><span class="edu-year">CLASS X</span><div class="edu-pin"></div><div><h4>Secondary Education</h4><p>BB High School</p><small>The early chapter</small></div></article>
+          </div>
+        </div>
+
+        <div class="skills-block reveal">
+          <div class="subhead"><span class="micro-label">THE GEAR</span><h3>Skills I'm <em>building</em></h3></div>
+          <div class="skills-layout">
+            <div class="skill-group"><span>01 / PROGRAMMING</span><div class="skill-pills"><b>C</b><b>Programming fundamentals</b><b>Problem solving</b></div></div>
+            <div class="skill-group"><span>02 / WEB</span><div class="skill-pills"><b>HTML</b><b>CSS</b><b>JavaScript</b><b>Responsive design</b></div></div>
+            <div class="skill-group"><span>03 / TOOLS & TECH</span><div class="skill-pills"><b>VS Code</b><b>Git & GitHub</b><b>Computer fundamentals</b><b>Networking basics</b></div></div>
+            <div class="skill-group"><span>04 / EXPLORING NEXT</span><div class="skill-pills muted"><b>Full-stack development</b><b>Cybersecurity</b><b>Artificial intelligence</b><b>Cloud technologies</b></div></div>
+          </div>
+        </div>
+
+        <div class="interests-block reveal">
+          <div class="subhead"><span class="micro-label">OFF THE KEYBOARD</span><h3>Things that <em>pull me in</em></h3></div>
+          <div class="interest-cloud"><span>🎮 Gaming</span><span>🎨 Editing & design</span><span>⚽ Football</span><span>🏔️ Travelling</span><span>🎌 Anime</span><span>🦸 Superheroes</span><span>📈 Stock market</span><span>💻 Technology</span><span>🧩 Building projects</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work section-pad" id="work">
+      <div class="wrap">
+        <div class="section-heading reveal"><div><span class="section-kicker">02 / THINGS MADE ALONG THE WAY</span><h2>Small steps.<br><em>Real builds.</em></h2></div><p class="section-aside">Projects, learning milestones and certificates — proof of practice, not just plans.</p></div>
+        <div class="work-toolbar reveal"><div class="filter-group" role="group" aria-label="Filter work"><button class="filter-btn active" data-filter="all">All <span>04</span></button><button class="filter-btn" data-filter="project">Projects</button><button class="filter-btn" data-filter="certificate">Certificates</button></div><span class="work-count" id="work-count">04 ITEMS ON THE TRAIL</span></div>
+        <div class="work-grid" id="work-grid">
+          <article class="work-card featured reveal" data-type="project">
+            <div class="work-card-top"><span>PROJECT / 001</span><span class="work-status"><i></i> IN DEVELOPMENT</span></div>
+            <div class="project-art reunite-art"><div class="qr-squares"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>REUNITE / PET IDENTITY</span></div>
+            <div class="work-card-body"><div class="work-title-row"><h3>ReUnite</h3><span class="work-arrow">↗</span></div><p>A pet identification and reunification platform concept. A unique QR identity helps someone who finds a lost pet connect with its owner while keeping private details protected.</p><div class="tag-row"><span>HTML / CSS / JS</span><span>QR identity</span><span>Social impact</span></div><a class="card-link" href="https://github.com/itsraazk" target="_blank" rel="noopener">Explore on GitHub ↗</a></div>
+          </article>
+          <article class="work-card reveal" data-type="project">
+            <div class="work-card-top"><span>PROJECT / 002</span><span class="work-status"><i></i> LIVE EXPERIMENT</span></div>
+            <div class="project-art portfolio-art"><div class="mini-window"><span>raaz.exe</span><b>01</b><b>10</b><b>11</b><b>∞</b></div><span>PERSONAL DIGITAL SPACE</span></div>
+            <div class="work-card-body"><div class="work-title-row"><h3>Raaz Playground</h3><span class="work-arrow">↗</span></div><p>A personal digital space for documenting the learning journey, experiments, projects and creative interests.</p><div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="card-link" href="https://github.com/itsraazk/RaazPlayground" target="_blank" rel="noopener">View repository ↗</a></div>
+          </article>
+          <article class="work-card reveal" data-type="certificate">
+            <div class="work-card-top"><span>MILESTONE / 003</span><span class="work-status complete"><i></i> COMPLETED</span></div>
+            <div class="certificate-art"><span class="cert-seal">✳</span><span class="cert-org">NIELIT · PYTHON</span><strong>DATA<br>Curation</strong><small>FUNDAMENTALS OF DATA CURATION USING PYTHON</small></div>
+            <div class="work-card-body"><div class="work-title-row"><h3>Data Curation Using Python</h3><span class="work-arrow">↗</span></div><p>Completed a course in data curation using Python. Certificate record: 174/200, Grade S, Pass.</p><div class="tag-row"><span>Python</span><span>Data</span><span>Certificate</span></div><a class="card-link" href="https://github.com/itsraazk/RaazPlayground/blob/main/certificate-redacted.pdf" target="_blank" rel="noopener">View certificate ↗</a></div>
+          </article>
+          <article class="work-card reveal" data-type="certificate">
+            <div class="work-card-top"><span>MILESTONE / 004</span><span class="work-status complete"><i></i> PARTICIPATED</span></div>
+            <div class="certificate-art hack-art"><span class="cert-seal">⌘</span><span class="cert-org">HACKNATION · DEHRADUN</span><strong>BUILD.<br>COLLABORATE.</strong><small>NATIONAL LEVEL HACKATHON · TEAM THE BEGINNERS</small></div>
+            <div class="work-card-body"><div class="work-title-row"><h3>Hackathon Participation</h3><span class="work-arrow">↗</span></div><p>Participated in a national-level hackathon organised by Shivalik College of Engineering, Dehradun, as part of Team THE BEGINNERS.</p><div class="tag-row"><span>Hackathon</span><span>Teamwork</span><span>Innovation</span></div><a class="card-link" href="https://github.com/itsraazk/RaazPlayground/blob/main/hackathon-certificate.pdf" target="_blank" rel="noopener">View certificate ↗</a></div>
+          </article>
+        </div>
+        <div class="work-foot reveal"><span>THE NEXT CHECKPOINT IS STILL AHEAD.</span><a href="https://github.com/itsraazk" target="_blank" rel="noopener">MORE ON GITHUB ↗</a></div>
+      </div>
+    </section>
+
+    <section class="trail-map-section section-pad" id="trail-map">
+      <div class="wrap">
+        <div class="section-heading reveal"><div><span class="section-kicker">03 / FIND YOUR WAY</span><h2>The <em>trail map.</em></h2></div><p class="section-aside">Pick a checkpoint. The path is yours to explore.</p></div>
+        <div class="map-layout reveal">
+          <div class="map-visual">
+            <svg class="trail-svg" viewBox="0 0 700 470" role="img" aria-label="Illustrated mountain trail with five portfolio checkpoints">
+              <path class="ridge ridge-one" d="M0 205 L105 105 158 160 275 38 370 145 460 70 570 175 700 90"/>
+              <path class="ridge ridge-two" d="M0 290 L115 210 205 255 320 150 425 250 540 175 700 285"/>
+              <path class="ridge ridge-three" d="M0 390 L120 300 240 355 365 260 480 345 590 275 700 350"/>
+              <path class="trail-line" d="M110 410 C180 385 140 335 250 330 S330 270 280 235 S365 205 430 190 S500 135 565 110"/>
+              <g class="map-marker" data-target="#home" tabindex="0" role="link" aria-label="Go to starting point"><circle cx="110" cy="410" r="13"/><text x="110" y="414">01</text></g>
+              <g class="map-marker" data-target="#about" tabindex="0" role="link" aria-label="Go to about"><circle cx="250" cy="330" r="13"/><text x="250" y="334">02</text></g>
+              <g class="map-marker" data-target="#work" tabindex="0" role="link" aria-label="Go to builds"><circle cx="280" cy="235" r="13"/><text x="280" y="239">03</text></g>
+              <g class="map-marker" data-target="#gallery" tabindex="0" role="link" aria-label="Go to gallery"><circle cx="430" cy="190" r="13"/><text x="430" y="194">04</text></g>
+              <g class="map-marker summit-marker" data-target="#contact" tabindex="0" role="link" aria-label="Go to summit contact"><circle cx="565" cy="110" r="17"/><text x="565" y="114">✦</text></g>
+              <text class="map-label" x="35" y="448">TRAILHEAD</text><text class="map-label" x="580" y="75">THE SUMMIT</text>
+            </svg>
+            <div class="map-compass">N <span>↑</span></div>
+          </div>
+          <div class="map-stops">
+            <button class="map-stop active" data-target="#home"><span>01</span><span><b>Trailhead</b><small>Start here · Home</small></span><i>↗</i></button>
+            <button class="map-stop" data-target="#about"><span>02</span><span><b>The trekker</b><small>About · Education · Skills</small></span><i>↗</i></button>
+            <button class="map-stop" data-target="#work"><span>03</span><span><b>Checkpoints</b><small>Projects · Certificates</small></span><i>↗</i></button>
+            <button class="map-stop" data-target="#gallery"><span>04</span><span><b>Scenic route</b><small>Photo gallery</small></span><i>↗</i></button>
+            <button class="map-stop" data-target="#contact"><span>05</span><span><b>The summit</b><small>Contact · Say hello</small></span><i>↗</i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery section-pad" id="gallery">
+      <div class="wrap">
+        <div class="section-heading reveal"><div><span class="section-kicker">04 / MOMENTS ALONG THE WAY</span><h2>Collected <em>views.</em></h2></div><p class="section-aside">Personal frames, places and little moments. A few chapters from the journey so far.</p></div>
+        <div class="gallery-toolbar reveal" role="group" aria-label="Filter gallery photographs">
+          <button class="gallery-filter active" data-gallery-filter="all" aria-pressed="true">All moments <span>06</span></button>
+          <button class="gallery-filter" data-gallery-filter="personal" aria-pressed="false">Personal</button>
+          <button class="gallery-filter" data-gallery-filter="travel" aria-pressed="false">Travel</button>
+        </div>
+        <div class="gallery-grid reveal">
+          <button class="gallery-item gallery-large" data-category="travel" data-full="assets/raaz-dp.jpg" data-caption="A view worth pausing for — Uttarakhand"><img src="assets/raaz-dp.jpg" alt="Raaz looking towards a green mountain" loading="lazy"><span class="gallery-caption">01 / A VIEW WORTH PAUSING FOR · TRAVEL</span><i>↗</i></button>
+          <button class="gallery-item" data-category="personal" data-full="assets/gallery-barcelona.webp" data-caption="Barcelona colours — a personal favourite"><img src="assets/gallery-barcelona.webp" alt="Raaz in a Barcelona football shirt among green palms" loading="lazy"><span class="gallery-caption">02 / BARCELONA COLOURS · PERSONAL</span><i>↗</i></button>
+          <button class="gallery-item" data-category="personal" data-full="assets/gallery-field-portrait.webp" data-caption="A quiet field moment"><img src="assets/gallery-field-portrait.webp" alt="Raaz standing in a field in a lavender sweater" loading="lazy"><span class="gallery-caption">03 / QUIET MOMENTS · PERSONAL</span><i>↗</i></button>
+          <button class="gallery-item" data-category="personal" data-full="assets/gallery-brazil-evening.webp" data-caption="Blue hour, mountain view"><img src="assets/gallery-brazil-evening.webp" alt="Raaz wearing a blue Brazil football shirt with hills behind" loading="lazy"><span class="gallery-caption">04 / BLUE HOUR · PERSONAL</span><i>↗</i></button>
+          <button class="gallery-item" data-category="travel" data-full="assets/gallery-valley-view.webp" data-caption="Somewhere in the hills"><img src="assets/gallery-valley-view.webp" alt="Raaz looking over a green mountain valley" loading="lazy"><span class="gallery-caption">05 / SOMEWHERE IN THE HILLS · TRAVEL</span><i>↗</i></button>
+          <button class="gallery-item" data-category="travel" data-full="assets/gallery-open-road.webp" data-caption="The open road"><img src="assets/gallery-open-road.webp" alt="Raaz sitting on a motorcycle beside a quiet countryside road" loading="lazy"><span class="gallery-caption">06 / THE OPEN ROAD · TRAVEL</span><i>↗</i></button>
+        </div>
+        <div class="gallery-note gallery-endnote"><span class="note-star">✳</span><p>Somewhere between<br>where I started and<br><em>where I'm going.</em></p><small>THE JOURNEY CONTINUES</small></div>
+      </div>
+    </section>
+
+    <section class="contact section-pad" id="contact">
+      <div class="contact-landscape"></div>
+      <div class="wrap contact-wrap">
+        <div class="contact-copy reveal"><span class="section-kicker">05 / THE SUMMIT IS A NEW BEGINNING</span><h2>Have an idea?<br>Let's <em>talk.</em></h2><p>I'm always open to learning, collaborating on interesting projects and connecting with people who love building useful things.</p><a class="button button-primary" href="mailto:iamrajk01@gmail.com">Send me an email <span>↗</span></a></div>
+        <div class="contact-card reveal">
+          <span class="micro-label">FIND ME HERE</span>
+          <a href="mailto:iamrajk01@gmail.com"><small>EMAIL</small><b>iamrajk01@gmail.com</b><span>↗</span></a>
+          <a href="https://github.com/itsraazk" target="_blank" rel="noopener"><small>GITHUB</small><b>github.com/itsraazk</b><span>↗</span></a>
+          <div class="contact-blank"><small>LINKEDIN</small><b>Coming when ready</b><span>—</span></div>
+          <button class="resume-link" id="resume-button"><small>RESUME</small><b>Print / Save as PDF</b><span>↓</span></button>
+        </div>
+        <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">R</span><span>RAAZ<span class="brand-dot">.</span></span></a><span>MADE WITH CURIOSITY IN DEHRADUN, INDIA</span><a href="#home">BACK TO THE TRAILHEAD ↑</a><small>© <span id="year"></span> RAJ KUMAR SINGH</small></footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="trail-progress-label" id="trail-progress-label"><span class="progress-dot"></span><span>TRAIL PROGRESS</span><b id="progress-number">0%</b></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightbox-close" aria-label="Close image">×</button><img id="lightbox-image" src="" alt=""><p id="lightbox-caption"></p></div>
+  <script src="script.js"></script>
+</body>
+</html>
