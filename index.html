@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1420">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raaz — The Hill Trail">
+  <meta property="og:description" content="A curious mind, creative soul and future software engineer. Explore the trail.">
+  <meta property="og:image" content="assets/raaz-dp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Raj Kumar Singh — curious mind, creative soul, future software engineer. Explore the journey.">
   <title>Raaz — The Hill Trail</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +18,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="ambient-grain" aria-hidden="true"></div>
   <div class="scroll-track" aria-hidden="true"><span id="scroll-progress"></span></div>
 
@@ -22,6 +29,7 @@
       <a href="#about" class="nav-link">About</a>
       <a href="#work" class="nav-link">Builds</a>
       <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#github-live" class="nav-link">GitHub</a>
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
     <div class="top-actions">
@@ -31,7 +39,7 @@
     <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero section-screen" id="home">
       <div class="hero-sky"></div>
       <div class="hero-mountain hero-mountain-back"></div>
@@ -187,6 +195,28 @@
       </div>
     </section>
 
+
+    <section class="github-live section-pad" id="github-live">
+      <div class="wrap">
+        <div class="section-heading reveal"><div><span class="section-kicker">LIVE FROM THE WORKBENCH</span><h2>Open tabs.<br><em>Open source.</em></h2></div><p class="section-aside">A live window into what I'm building on GitHub. These repositories are fetched directly from my public profile.</p></div>
+        <div class="github-toolbar reveal"><span class="live-indicator"><i></i> LIVE REPOSITORIES</span><a class="card-link" href="https://github.com/itsraazk?tab=repositories" target="_blank" rel="noopener">ALL REPOSITORIES ↗</a></div>
+        <div class="github-grid" id="github-repos" aria-live="polite"><div class="repo-loading">Fetching the latest builds<span> · · ·</span></div></div>
+        <p class="github-note" id="github-note">Public repositories · Updated automatically from GitHub</p>
+      </div>
+    </section>
+
+    <section class="now-building section-pad" id="now-building">
+      <div class="wrap now-building-card reveal">
+        <div><span class="section-kicker">A SMALL FIELD NOTE /  CURRENT CHAPTER</span><h2>Currently <em>building.</em></h2><p>Learning the fundamentals, shipping small projects and getting better by doing the work.</p></div>
+        <div class="now-list">
+          <div><span>FOCUS</span><b>Web development · JavaScript · C</b></div>
+          <div><span>EXPLORING</span><b>Full-stack engineering · Cybersecurity</b></div>
+          <div><span>ON THE DESK</span><b>ReUnite · Hill Trail portfolio</b></div>
+          <div><span>PHILOSOPHY</span><b>Build while learning. Keep moving.</b></div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact section-pad" id="contact">
       <div class="contact-landscape"></div>
       <div class="wrap contact-wrap">
@@ -203,6 +233,10 @@
     </section>
   </main>
 
+  <button class="terminal-launch" id="terminal-launch" type="button" aria-haspopup="dialog" aria-controls="terminal-panel"><span>⌘</span> OPEN TERMINAL</button>
+  <section class="terminal-overlay" id="terminal-panel" role="dialog" aria-modal="true" aria-labelledby="terminal-title" aria-hidden="true">
+    <div class="terminal-window"><div class="terminal-head"><div><i></i><i></i><i></i></div><b id="terminal-title">RAAZ.EXE / FIELD TERMINAL</b><button id="terminal-close" type="button" aria-label="Close terminal">×</button></div><div class="terminal-body"><p class="terminal-welcome">A tiny command line for the curious. Type <b>help</b> to see what you can explore.</p><div id="terminal-output" aria-live="polite"></div><form id="terminal-form"><label for="terminal-input">visitor@raaz:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" placeholder="type a command..." aria-label="Terminal command"></form></div></div>
+  </section>
   <div class="trail-progress-label" id="trail-progress-label"><span class="progress-dot"></span><span>TRAIL PROGRESS</span><b id="progress-number">0%</b></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightbox-close" aria-label="Close image">×</button><img id="lightbox-image" src="" alt=""><p id="lightbox-caption"></p></div>
