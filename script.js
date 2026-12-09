@@ -12,6 +12,7 @@
     }
   };
   updateTime(); setInterval(updateTime,1000);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#year').textContent = new Date().getFullYear();
 
   const progress = $('#scroll-progress'), progressNumber = $('#progress-number');
@@ -54,7 +55,6 @@
   navLinks.forEach(a => a.addEventListener('click',() => { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }));
 
   // Gentle mountain parallax, disabled for reduced-motion users.
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const back = $('.hero-mountain-back'), front = $('.hero-mountain-front');
   if (!reduced && innerWidth > 680) {
     addEventListener('scroll',() => {
