@@ -32,7 +32,7 @@
 
   // Current section navigation.
   const navLinks = $$('.nav-link');
-  const sections = ['home','about','work','gallery','contact'].map(id => document.getElementById(id));
+  const sections = ['home','about','work','gallery','github-live','contact'].map(id => document.getElementById(id));
   const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) navLinks.forEach(a => a.classList.toggle('active',a.getAttribute('href') === '#'+entry.target.id));
   }),{rootMargin:'-35% 0px -55% 0px'});
@@ -139,6 +139,72 @@
       $('.sound-label').textContent = enabled ? 'SOUND ON' : 'SOUND OFF';
     } catch(err) { showToast(err.message || 'Ambient sound is unavailable.'); }
   });
+
+  
+  // Live public GitHub repositories. Gracefully fall back if the API is unavailable.
+  const repoGrid = $('#github-repos'), repoNote = $('#github-note');
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  async function loadRepositories() {
+    if (!repoGrid) return;
+    try {
+      const response = await fetch('https://api.github.com/users/itsraazk/repos?sort=updated&per_page=6&type=owner', {headers:{Accept:'application/vnd.github+json'}});
+      if (!response.ok) throw new Error('GitHub API unavailable');
+      const repositories = await response.json();
+      const visible = repositories.filter(repo => !repo.fork).slice(0,6);
+      if (!visible.length) throw new Error('No public repositories found');
+      repoGrid.innerHTML = visible.map(repo => {
+        const description = escapeHTML(repo.description || 'A project from my ongoing learning journey.');
+        const language = escapeHTML(repo.language || 'Code & experiments');
+        const updated = new Date(repo.updated_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+        return `<article class="repo-card"><div class="repo-card-top"><span>PUBLIC REPOSITORY</span><span>↗</span></div><h3>${escapeHTML(repo.name)}</h3><p>${description}</p><div class="repo-meta"><span><i></i>${language}</span><span>★ ${Number(repo.stargazers_count)||0}</span><span>⑂ ${Number(repo.forks_count)||0}</span></div><div class="repo-card-foot"><small>UPDATED ${updated.toUpperCase()}</small><a href="${escapeHTML(repo.html_url)}" target="_blank" rel="noopener noreferrer">VIEW SOURCE ↗</a></div></article>`;
+      }).join('');
+      if (repoNote) repoNote.textContent = 'Showing ' + visible.length + ' recently updated public repositories · Data from GitHub';
+    } catch (error) {
+      repoGrid.innerHTML = '<div class="repo-loading">Live repository data is temporarily unavailable. <a href="https://github.com/itsraazk?tab=repositories" target="_blank" rel="noopener noreferrer">Browse repositories on GitHub ↗</a></div>';
+      if (repoNote) repoNote.textContent = 'GitHub API could not be reached right now.';
+    }
+  }
+  loadRepositories();
+
+  // Interactive visitor terminal. Commands are local and never execute arbitrary code.
+  const terminal = $('#terminal-panel'), terminalInput = $('#terminal-input'), terminalOutput = $('#terminal-output');
+  const terminalOpen = () => {
+    terminal.classList.add('open'); terminal.setAttribute('aria-hidden','false');
+    document.body.classList.add('terminal-active'); terminalInput.focus();
+  };
+  const terminalClose = () => {
+    terminal.classList.remove('open'); terminal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('terminal-active'); $('#terminal-launch').focus();
+  };
+  $('#terminal-launch').addEventListener('click',terminalOpen);
+  $('#terminal-close').addEventListener('click',terminalClose);
+  terminal.addEventListener('click',e => { if(e.target===terminal) terminalClose(); });
+  const commands = {
+    help: 'Available: help, about, projects, skills, github, contact, clear, date',
+    about: 'I am Raj Kumar Singh — Raaz. BCA student, curious builder and future software engineer.',
+    projects: 'Current highlights: ReUnite and The Hill Trail portfolio. More builds are on GitHub.',
+    skills: 'Currently building: C, HTML, CSS, JavaScript, Git and responsive web development.',
+    github: '<a href="https://github.com/itsraazk" target="_blank" rel="noopener noreferrer">Open github.com/itsraazk ↗</a>',
+    contact: '<a href="mailto:iamrajk01@gmail.com">Send an email to iamrajk01@gmail.com ↗</a>',
+    date: new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+  };
+  $('#terminal-form').addEventListener('submit',e => {
+    e.preventDefault();
+    const command = terminalInput.value.trim().toLowerCase();
+    if (!command) return;
+    const line = document.createElement('p'); line.className='terminal-command'; line.textContent='visitor@raaz:~$ '+command;
+    terminalOutput.append(line);
+    if (command === 'clear') terminalOutput.innerHTML='';
+    else {
+      const result = document.createElement('p'); result.className='terminal-result';
+      if (commands[command]) result.innerHTML=commands[command];
+      else result.textContent='Command not found. Type "help" to see available commands.';
+      terminalOutput.append(result);
+    }
+    terminalInput.value='';
+    terminalOutput.scrollTop=terminalOutput.scrollHeight;
+  });
+  addEventListener('keydown',e => { if(e.key==='Escape' && terminal.classList.contains('open')) terminalClose(); });
 
   // Small hidden trail easter egg: type SUMMIT.
   let typed = '';
