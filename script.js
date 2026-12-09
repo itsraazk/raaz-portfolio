@@ -24,6 +24,13 @@
   };
   addEventListener('scroll',updateProgress,{passive:true}); updateProgress();
 
+
+  const intro=$('#cinematic-intro');
+  const leaveIntro=()=>{if(!intro||intro.classList.contains('is-leaving'))return;intro.classList.add('is-leaving');document.body.classList.remove('intro-active');try{sessionStorage.setItem('raaz-intro-seen','1')}catch(_){}setTimeout(()=>intro.remove(),1050)};
+  let introSeen=false;try{introSeen=sessionStorage.getItem('raaz-intro-seen')==='1'}catch(_){}
+  if(introSeen||reduced){intro.remove()}else{document.body.classList.add('intro-active');$('#intro-enter').addEventListener('click',leaveIntro);$('#intro-skip').addEventListener('click',leaveIntro);addEventListener('keydown',e=>{if(e.key==='Enter'&&!intro.classList.contains('is-leaving'))leaveIntro()})}
+  if(!reduced&&matchMedia('(pointer:fine)').matches){$('.work-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*5}deg) translateY(-4px)`});card.addEventListener('pointerleave',()=>card.style.transform='')})}
+
   // Reveal sections as they enter the viewport.
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
@@ -32,7 +39,7 @@
 
   // Current section navigation.
   const navLinks = $$('.nav-link');
-  const sections = ['home','about','work','gallery','github-live','contact'].map(id => document.getElementById(id));
+  const sections = ['home','about','journey','work','gallery','github-live','contact'].map(id => document.getElementById(id));
   const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) navLinks.forEach(a => a.classList.toggle('active',a.getAttribute('href') === '#'+entry.target.id));
   }),{rootMargin:'-35% 0px -55% 0px'});
