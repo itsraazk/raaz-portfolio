@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="cinematic-intro" id="cinematic-intro"><div class="intro-stars"></div><div class="intro-contours"></div><span class="intro-coordinate">UTTARAKHAND · INDIA / 2026</span><div class="intro-center"><small>A PERSONAL JOURNEY THROUGH CURIOSITY</small><p>WELCOME TO</p><h1>THE HILL<br><em>TRAIL.</em></h1><div class="intro-subtitle">A curious mind. A thousand directions.<br>One step at a time.</div><button id="intro-enter" class="intro-enter">BEGIN THE CLIMB ↗</button></div><span class="intro-bottom">RAAZ / EST. IN CURIOSITY</span><button class="intro-skip" id="intro-skip">SKIP INTRO ×</button></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="ambient-grain" aria-hidden="true"></div>
   <div class="scroll-track" aria-hidden="true"><span id="scroll-progress"></span></div>
@@ -28,7 +29,7 @@
       <a href="#home" class="nav-link active">Start</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#work" class="nav-link">Builds</a>
-      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#gallery" class="nav-link">Gallery</a><a href="#journey" class="nav-link">Journey</a>
       <a href="#github-live" class="nav-link">GitHub</a>
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
@@ -98,7 +99,12 @@
           </div>
         </div>
 
-        <div class="skills-block reveal">
+        <div class="journey-block reveal" id="journey"><div class="subhead"><span class="micro-label">THE LONG WAY ROUND</span><h3>Chapters of the <em>journey</em></h3></div><p class="journey-intro">Every place, every project, every new beginning adds another contour to the map.</p><div class="journey-timeline">
+<article class="journey-stop"><span class="journey-index">01 / ROOTS</span><i></i><div><small>THE STARTING POINT</small><h4>Buxar, Bihar</h4><p>Where the story began. School days, early curiosity and the first ideas of what might come next.</p><b>ORIGIN</b></div></article>
+<article class="journey-stop"><span class="journey-index">02 / NEW ALTITUDE</span><i></i><div><small>A CHANGE OF SCENERY</small><h4>Dehradun, Uttarakhand</h4><p>A new city, a new chapter and a bigger world to explore.</p><b>2026 · THE MOVE</b></div></article>
+<article class="journey-stop"><span class="journey-index">03 / FOUNDATIONS</span><i></i><div><small>LEARNING THE CRAFT</small><h4>BCA · HNBGU</h4><p>Building computer science, programming and web foundations one concept at a time.</p><b>SEMESTER 1</b></div></article>
+<article class="journey-stop"><span class="journey-index">04 / FIRST BUILDS</span><i></i><div><small>IDEAS INTO REALITY</small><h4>HackNation & ReUnite</h4><p>Collaborating, presenting ideas and shaping a pet identity project with a real-world purpose.</p><b>BUILD · TEST · LEARN</b></div></article>
+<article class="journey-stop future"><span class="journey-index">05 / WHAT'S NEXT</span><i></i><div><small>THE NEXT SUMMIT</small><h4>Still under construction.</h4><p>More code, deeper skills, better projects and a long road into software engineering.</p><b>IN PROGRESS</b></div></article></div></div><div class="skills-block reveal">
           <div class="subhead"><span class="micro-label">THE GEAR</span><h3>Skills I'm <em>building</em></h3></div>
           <div class="skills-layout">
             <div class="skill-group"><span>01 / PROGRAMMING</span><div class="skill-pills"><b>C</b><b>Programming fundamentals</b><b>Problem solving</b></div></div>
@@ -149,7 +155,7 @@
       <div class="wrap">
         <div class="section-heading reveal"><div><span class="section-kicker">03 / FIND YOUR WAY</span><h2>The <em>trail map.</em></h2></div><p class="section-aside">Pick a checkpoint. The path is yours to explore.</p></div>
         <div class="map-layout reveal">
-          <div class="map-visual">
+          <div class="map-visual"><div class="map-coordinates">TOPOGRAPHIC SURVEY / 001 <span>CONTOUR INTERVAL · SYMBOLIC</span></div><svg class="topo-overlay" viewBox="0 0 700 470" preserveAspectRatio="none" aria-hidden="true"><g class="contour-set"><path d="M-20 130 C70 20 190 20 270 100 S430 190 520 70 S690 20 740 110"/><path d="M-20 155 C70 45 190 45 270 125 S430 215 520 95 S690 45 740 135"/><path d="M-20 180 C70 70 190 70 270 150 S430 240 520 120 S690 70 740 160"/><path d="M-20 205 C70 95 190 95 270 175 S430 265 520 145 S690 95 740 185"/><path d="M-20 230 C70 120 190 120 270 200 S430 290 520 170 S690 120 740 210"/><path d="M80 500 C130 370 220 350 300 390 S450 450 540 330 S680 300 730 370"/><path d="M80 475 C130 345 220 325 300 365 S450 425 540 305 S680 275 730 345"/></g></svg>
             <svg class="trail-svg" viewBox="0 0 700 470" role="img" aria-label="Illustrated mountain trail with five portfolio checkpoints">
               <path class="ridge ridge-one" d="M0 205 L105 105 158 160 275 38 370 145 460 70 570 175 700 90"/>
               <path class="ridge ridge-two" d="M0 290 L115 210 205 255 320 150 425 250 540 175 700 285"/>
