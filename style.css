@@ -26,3 +26,47 @@
 .gallery-endnote{margin-top:15px;min-height:155px}
 @media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:220px 220px 220px}.gallery-large{grid-row:auto}}
 @media(max-width:520px){.gallery-toolbar{margin-top:-42px}.gallery-grid{grid-template-columns:1fr;grid-template-rows:repeat(6,245px)}.gallery-item img{object-position:center 35%}.gallery-endnote{min-height:145px}}
+
+/* Hill Trail 2.0 — hybrid explorer + developer workbench */
+.skip-link{position:fixed;z-index:3000;top:10px;left:10px;padding:10px 14px;background:#d6e4dc;color:#14231e;border-radius:7px;transform:translateY(-160%);transition:transform .2s}.skip-link:focus{transform:translateY(0)}
+.github-live{background:#0a141e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.github-toolbar{display:flex;justify-content:space-between;align-items:center;margin:-18px 0 22px}
+.live-indicator{font:9px var(--mono);letter-spacing:.12em;color:#a8c4b6}.live-indicator i,.repo-meta i{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#83b99b;box-shadow:0 0 12px #83b99b88}
+.github-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.repo-card{min-width:0;padding:22px;background:linear-gradient(145deg,#142432,#0e1a25);border:1px solid var(--line);border-radius:9px;display:flex;flex-direction:column;min-height:220px;transition:transform .25s,border-color .25s}
+.repo-card:hover{transform:translateY(-4px);border-color:#739083}
+.repo-card-top,.repo-card-foot,.repo-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.repo-card-top{font:9px var(--mono);letter-spacing:.1em;color:#81979a}
+.repo-card h3{font:700 20px var(--display);margin:22px 0 8px;overflow-wrap:anywhere}
+.repo-card p{font-size:12px;line-height:1.7;color:#9eafb7;min-height:42px;margin:0 0 18px}
+.repo-meta{justify-content:flex-start;flex-wrap:wrap;font:9px var(--mono);color:#9aadae;margin-top:auto;padding-bottom:16px}
+.repo-card-foot{border-top:1px solid var(--line);padding-top:14px;font:8px var(--mono);letter-spacing:.05em}
+.repo-card-foot small{color:#7f949b}.repo-card-foot a,.repo-loading a{color:#d2e0d8;text-decoration:none}
+.repo-loading{grid-column:1/-1;padding:26px;border:1px dashed var(--line);color:#9eafb7;font-size:12px}
+.repo-loading span{letter-spacing:4px;animation:loadingPulse 1.2s infinite}@keyframes loadingPulse{50%{opacity:.25}}
+.github-note{font:9px var(--mono);color:#74888f;margin-top:17px}
+.now-building{padding-top:0;background:#0a141e}
+.now-building-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;padding:38px;background:#111f2b;border:1px solid var(--line);border-radius:10px}
+.now-building-card h2{font:700 clamp(32px,4vw,48px)/1.08 var(--display);margin:17px 0}
+.now-building-card h2 em{color:#a4c0ae;font-family:Georgia,serif;font-weight:400}
+.now-building-card p{font-size:13px;line-height:1.8;color:#9eafb7;max-width:360px}
+.now-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-content:center}
+.now-list div{padding:17px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.now-list span{font:9px var(--mono);letter-spacing:.12em;color:#82979a}
+.now-list b{font-size:12px;font-weight:600;color:#d5e1da}
+.terminal-launch{position:fixed;z-index:80;right:22px;bottom:22px;border:1px solid #526d65;background:#12232b;color:#d8e5dc;border-radius:999px;padding:11px 15px;font:9px var(--mono);letter-spacing:.1em;cursor:pointer;box-shadow:0 8px 30px #0005;transition:.2s}
+.terminal-launch:hover{background:#d6e4dc;color:#14231e;transform:translateY(-2px)}
+.terminal-launch span{font-size:14px;margin-right:7px}
+.terminal-overlay{position:fixed;inset:0;z-index:2000;background:#03090dcc;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:20px}
+.terminal-overlay.open{display:flex}
+.terminal-window{width:min(650px,100%);background:#09131b;border:1px solid #526d65;border-radius:10px;overflow:hidden;box-shadow:0 25px 90px #0009}
+.terminal-head{height:44px;background:#14232c;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.terminal-head>div{display:flex;gap:6px}.terminal-head i{width:8px;height:8px;border-radius:50%;background:#789087}.terminal-head b{font:9px var(--mono);letter-spacing:.12em;color:#a9bbb3}
+.terminal-head button{background:none;border:0;color:#d7e3dc;font-size:23px;cursor:pointer}
+.terminal-body{padding:22px;font:12px/1.7 var(--mono);color:#b6c9bf;min-height:260px}
+.terminal-welcome{color:#829b91;margin:0 0 18px}.terminal-command{color:#e0ebe4;margin:10px 0 2px}.terminal-result{color:#9eb7aa;margin:0 0 12px;overflow-wrap:anywhere}.terminal-result a{color:#dce9df}
+#terminal-form{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+#terminal-form label{white-space:nowrap;color:#b6c9bf}#terminal-input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:#e5eee8;font:inherit}
+body.terminal-active{overflow:hidden}
+@media(max-width:850px){.github-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.now-building-card{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){.github-grid{grid-template-columns:1fr}.github-toolbar{align-items:flex-start;gap:12px;flex-direction:column}.now-building-card{padding:24px}.now-list{grid-template-columns:1fr}.terminal-launch{right:12px;bottom:12px;padding:10px 12px;font-size:8px}.terminal-body{padding:17px}}
