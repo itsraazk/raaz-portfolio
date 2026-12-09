@@ -32,11 +32,15 @@
   if(introSeen||reduced){intro.remove()}else{document.body.classList.add('intro-active');$('#intro-enter').addEventListener('click',leaveIntro);$('#intro-skip').addEventListener('click',leaveIntro);addEventListener('keydown',e=>{if(e.key==='Enter'&&!intro.classList.contains('is-leaving'))leaveIntro()})}
   if(!reduced&&matchMedia('(pointer:fine)').matches){$('.work-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*5}deg) translateY(-4px)`});card.addEventListener('pointerleave',()=>card.style.transform='')})}
 
-  // Reveal sections as they enter the viewport.
-  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
-  }),{threshold:.12});
-  $$('.reveal').forEach(el => revealObserver.observe(el));
+  // Reveal sections as they enter the viewport. Content stays visible if JS/observer fails.
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+    }),{threshold:.12});
+    document.documentElement.classList.add('reveal-ready');
+    $('.reveal').forEach(el => revealObserver.observe(el));
+    setTimeout(() => $('.reveal').forEach(el => el.classList.add('visible')),1800);
+  }
 
   // Current section navigation.
   const navLinks = $$('.nav-link');
